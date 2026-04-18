@@ -13,7 +13,12 @@ return new class extends Migration
     {
         Schema::create('import_errors', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('import_id')->constrained()->cascadeOnDelete();
+            $table->unsignedInteger('row');
+            $table->string('column');
+            $table->string('message');
             $table->timestamps();
+            $table->index('import_id');
         });
     }
 
